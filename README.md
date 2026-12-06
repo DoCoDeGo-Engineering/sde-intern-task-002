@@ -155,3 +155,13 @@ You must understand every line you submit. We check this with your video and in 
 5. Paste the repository link and the video link in the application form.
 
 We will run `pnpm install && pnpm check && pnpm typecheck && pnpm test` on your repository.
+## Decisions
+
+1. **Store money in integer cents:** All bill amounts and member shares are stored as integer cents instead of floating-point values. This avoids rounding errors and ensures accurate calculations.
+
+2. **Distribute remainder deterministically:** When a bill cannot be divided equally, the remaining cents are assigned one at a time in member order. This guarantees that all shares add up exactly to the original bill amount.
+
+3. **Use idempotent payment updates:** Each payment request requires an idempotency key. The database update only succeeds when the share is still unpaid, preventing duplicate payments and handling concurrent requests safely.
+## AI Assistance
+
+ChatGPT was used for implementation guidance, debugging support, code review suggestions, and documentation assistance. All generated suggestions were reviewed, adapted, and tested as part of the development process.
